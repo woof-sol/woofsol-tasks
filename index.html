@@ -21,14 +21,13 @@
 
         body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; overflow-x: hidden; }
 
-        /* --- LOGIN SCREEN --- */
-        #auth-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg); z-index: 1000; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; padding: 25px; box-sizing: border-box;
+        /* --- USER INFO HEADER --- */
+        .user-header {
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; margin-bottom: 20px; padding: 10px;
+            background: rgba(255, 174, 0, 0.1); border-radius: 12px;
         }
-        .welcome-text { font-size: 42px; font-weight: 900; color: var(--accent); letter-spacing: 4px; margin-bottom: 20px; }
-        input { width: 100%; padding: 18px; border-radius: 12px; border: 1px solid #333; background: #111; color: white; text-align: center; margin-bottom: 20px; font-size: 16px; }
+        .user-header span { font-weight: 800; color: var(--accent); text-transform: uppercase; }
 
         /* --- SCORE AND TICKET PANEL --- */
         .stats-box { 
@@ -37,9 +36,9 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
         .ticket-count { font-size: 32px; font-weight: 900; color: var(--accent); margin: 10px 0; }
-
-        /* --- GENERAL DESIGN --- */
         .btn-main { background: linear-gradient(45deg, #ffae00, #ff7b00); color: black; border: none; padding: 16px; border-radius: 12px; font-weight: 900; cursor: pointer; width: 100%; font-size: 15px; text-transform: uppercase; }
+
+        /* --- CATEGORIES & CARDS --- */
         .category-title { font-size: 18px; margin: 35px 0 15px; font-weight: 800; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #222; padding-bottom: 10px; }
         .mission-card { background: var(--card); border-radius: 15px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #333; }
         .m-info h4 { margin: 0; font-size: 14px; color: #fff; font-weight: 700; }
@@ -56,7 +55,6 @@
         .completed { opacity: 0.3 !important; pointer-events: none !important; filter: grayscale(1); }
         .ps-locked { opacity: 0.5; pointer-events: none; }
         .wait-tag { background: #222; color: #888; padding: 4px 8px; border-radius: 6px; font-size: 10px; margin-left: auto; }
-        .hidden { display: none !important; }
 
         .tg-style { border-left-color: var(--tg-color); }
         .x-style { border-left-color: var(--x-color); }
@@ -67,13 +65,12 @@
 </head>
 <body>
 
-<div id="auth-screen">
-    <div class="welcome-text">WOOFSOL</div>
-    <input type="text" id="wallet-input" placeholder="Solana Wallet Address">
-    <button class="btn-main" onclick="login()">LOG IN TO SYSTEM</button>
-</div>
+<div id="main-content">
+    <div class="user-header">
+        <i class="fa-solid fa-user-circle"></i>
+        <span>WELCOME, <span id="tg-username">USER</span></span>
+    </div>
 
-<div id="main-content" class="hidden">
     <div class="stats-box">
         <div style="font-size: 13px; color: #888;">TOTAL POINTS: <span id="user-points" style="color:#fff;">0</span></div>
         <div class="ticket-count">🎟️ <span id="user-tickets">0</span> TICKETS</div>
@@ -85,13 +82,13 @@
         <div class="m-info"><h4>Join Telegram Group</h4><div class="m-reward">300 POINTS</div></div>
         <div class="btn-box">
             <a href="https://t.me/woofsol" target="_blank" class="btn-action">GO TO GROUP</a>
-            <button class="btn-proof" onclick="lockTask('task-tg-join', 'TG Join')">SEND PROOF</button>
+            <button class="btn-proof" onclick="sendProof('Telegram Join')">SEND PROOF</button>
         </div>
     </div>
     <div class="mission-card tg-style">
         <div class="m-info"><h4>Telegram Status Share</h4><p>+6 Hours / Min. 5 Views</p><div class="m-reward">200 POINTS</div></div>
         <div class="btn-box">
-            <a href="IMAGE_URL_HERE" download class="btn-download"><i class="fa-solid fa-download"></i> DOWNLOAD IMAGE</a>
+            <a href="IMAGE_URL_HERE" download class="btn-download">DOWNLOAD IMAGE</a>
             <button class="btn-proof" onclick="sendProof('TG Status')">SEND PROOF</button>
         </div>
     </div>
@@ -100,42 +97,21 @@
     <div id="task-x-follow" class="mission-card x-style">
         <div class="m-info"><h4>Follow on X</h4><div class="m-reward">200 POINTS</div></div>
         <div class="btn-box">
-            <a href="https://x.com/woofsol" target="_blank" class="btn-action">FOLLOW</a>
-            <button class="btn-proof" onclick="lockTask('task-x-follow', 'X Follow')">SEND PROOF</button>
+            <a href="X_FOLLOW_LINK" target="_blank" class="btn-action">FOLLOW</a>
+            <button class="btn-proof" onclick="sendProof('X Follow')">SEND PROOF</button>
         </div>
     </div>
     <div class="mission-card x-style">
-        <div class="m-info"><h4>RT the Post on X</h4><div class="m-reward">200 POINTS</div></div>
+        <div class="m-info"><h4>RT / Like / Comment</h4><div class="m-reward">400 POINTS</div></div>
         <div class="btn-box">
             <a href="X_POST_LINK" target="_blank" class="btn-action">GO TO POST</a>
-            <button class="btn-proof" onclick="sendProof('X RT')">SEND PROOF</button>
-        </div>
-    </div>
-    <div class="mission-card x-style">
-        <div class="m-info"><h4>Like the Post on X</h4><div class="m-reward">100 POINTS</div></div>
-        <div class="btn-box">
-            <a href="X_POST_LINK" target="_blank" class="btn-action">GO TO POST</a>
-            <button class="btn-proof" onclick="sendProof('X Like')">SEND PROOF</button>
-        </div>
-    </div>
-    <div class="mission-card x-style">
-        <div class="m-info"><h4>Comment on X Post</h4><div class="m-reward">100 POINTS</div></div>
-        <div class="btn-box">
-            <a href="X_POST_LINK" target="_blank" class="btn-action">GO TO POST</a>
-            <button class="btn-proof" onclick="sendProof('X Comment')">SEND PROOF</button>
-        </div>
-    </div>
-    <div class="mission-card x-style">
-        <div class="m-info"><h4>Share Us on X</h4><p>+12 Hours on Profile Required</p><div class="m-reward">300 POINTS</div></div>
-        <div class="btn-box">
-            <a href="IMAGE_URL_HERE" download class="btn-download">DOWNLOAD IMAGE</a>
-            <button class="btn-proof" onclick="sendProof('X Post Share')">SEND PROOF</button>
+            <button class="btn-proof" onclick="sendProof('X Interaction')">SEND PROOF</button>
         </div>
     </div>
 
     <div class="category-title" style="color: var(--wa-color);"><i class="fa-brands fa-whatsapp"></i> 3 - WHATSAPP</div>
     <div class="mission-card wa-style">
-        <div class="m-info"><h4>Share on Your Story</h4><p>+6 Hours / +20 Views</p><div class="m-reward">400 POINTS</div></div>
+        <div class="m-info"><h4>Share on Story</h4><p>+6 Hours / Min. 20 Views</p><div class="m-reward">400 POINTS</div></div>
         <div class="btn-box">
             <a href="IMAGE_URL_HERE" download class="btn-download">DOWNLOAD IMAGE</a>
             <button class="btn-proof" onclick="sendProof('WA Share')">SEND PROOF</button>
@@ -144,55 +120,49 @@
 
     <div class="category-title" style="color: var(--ig-color);"><i class="fa-brands fa-instagram"></i> 4 - INSTAGRAM</div>
     <div class="mission-card ig-style">
-        <div class="m-info"><h4>Share as a Post</h4><p>+12 Hours on Profile Required</p><div class="m-reward">300 POINTS</div></div>
+        <div class="m-info"><h4>Share as Post</h4><p>Min. 12 Hours</p><div class="m-reward">300 POINTS</div></div>
         <div class="btn-box">
             <a href="IMAGE_URL_HERE" download class="btn-download">DOWNLOAD IMAGE</a>
             <button class="btn-proof" onclick="sendProof('IG Post')">SEND PROOF</button>
         </div>
     </div>
-    <div class="mission-card ig-style">
-        <div class="m-info"><h4>Share as a Story</h4><p>+6 Hours / +30 Views</p><div class="m-reward">200 POINTS</div></div>
-        <div class="btn-box">
-            <a href="IMAGE_URL_HERE" download class="btn-download">DOWNLOAD IMAGE</a>
-            <button class="btn-proof" onclick="sendProof('IG Story')">SEND PROOF</button>
-        </div>
-    </div>
 
     <div class="category-title" style="color: var(--ps-color);"><i class="fa-solid fa-rocket"></i> 5 - PINKSALE <span class="wait-tag">⏳ NOT ACTIVE</span></div>
     <div class="ps-locked">
-        <div class="mission-card ps-style"><div class="m-info"><h4>0.20 SOL Investment</h4><div class="m-reward">500 POINTS</div></div><button class="btn-proof">SEND PROOF</button></div>
-        <div class="mission-card ps-style"><div class="m-info"><h4>0.50 SOL Investment</h4><div class="m-reward">1200 POINTS</div></div><button class="btn-proof">SEND PROOF</button></div>
-        <div class="mission-card ps-style"><div class="m-info"><h4>1.00 SOL Investment</h4><div class="m-reward">3000 POINTS</div></div><button class="btn-proof">SEND PROOF</button></div>
+        <div class="mission-card ps-style">
+            <div class="m-info"><h4>0.20 SOL Investment</h4><div class="m-reward">500 POINTS</div></div>
+            <button class="btn-proof">SEND PROOF</button>
+        </div>
+        <div class="mission-card ps-style">
+            <div class="m-info"><h4>1.00 SOL Investment</h4><div class="m-reward">3000 POINTS</div></div>
+            <button class="btn-proof">SEND PROOF</button>
+        </div>
     </div>
 </div>
 
 <script>
     const tg = window.Telegram.WebApp;
     tg.expand();
-
-    function login() {
-        const wallet = document.getElementById('wallet-input').value;
-        if(wallet.trim().length < 20) {
-            tg.showAlert("Please enter a valid Solana wallet address.");
-            return;
-        }
-        document.getElementById('auth-screen').classList.add('hidden');
-        document.getElementById('main-content').classList.remove('hidden');
-    }
-
-    function lockTask(id, name) {
-        tg.showPopup({ title: 'Proof Received', message: 'The ' + name + ' task will be reviewed.', buttons: [{type: 'ok'}] });
-        document.getElementById(id).classList.add('completed');
-        tg.sendData("PROOF:" + name);
+    
+    // Auto-fill username from Telegram
+    const user = tg.initDataUnsafe?.user;
+    if (user) {
+        document.getElementById('tg-username').innerText = user.username || user.first_name || "USER";
     }
 
     function sendProof(name) {
-        tg.showPopup({ title: 'Send Proof', message: 'Please send the proof for ' + name + ' to the bot.', buttons: [{type: 'ok'}] });
-        tg.sendData("PROOF:" + name);
+        tg.showPopup({ 
+            title: 'Action Required', 
+            message: 'To complete "' + name + '", please send your screenshot to @wilsnsanders.', 
+            buttons: [{type: 'ok'}] 
+        }, function() {
+            // Updated with your username
+            tg.openTelegramLink("https://t.me/wilsnsanders");
+        });
     }
 
     function convertPoints() {
-        tg.showAlert("Your points are being checked, please wait.");
+        tg.showAlert("Your point status is being reviewed. Please wait.");
     }
 </script>
 </body>
